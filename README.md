@@ -4,6 +4,7 @@ Professional Arabic/English WordPress news magazine theme by **Afkar Alawlama** 
 
 ![Homepage Arabic](docs/images/home-desktop-ar.png)
 ![Homepage English](docs/images/home-desktop-en.png)
+![Card corner close-up](docs/images/corner-closeup.png)
 
 ## Features
 - Mega "More" menu showing sections and sub-sections
