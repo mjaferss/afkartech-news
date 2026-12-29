@@ -81,6 +81,7 @@ function afn_overlay_card( $section, $variant = 'card' ) {
 		</a>
 		<div class="afn-card-body">
 			<?php afn_category_badge( $id, $color ); ?>
+			<?php echo wp_kses_post( afn_job_closed_badge( $id ) ); ?>
 			<h3 class="afn-card-title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
 			<?php if ( 'hero' === $variant || 'medium' === $variant ) : ?>
 				<p class="afn-card-excerpt"><?php echo esc_html( wp_trim_words( get_the_excerpt(), afn_excerpt_words() ) ); ?></p>
@@ -115,6 +116,7 @@ function afn_mini_card( $section ) {
 		<span class="afn-curve-end" aria-hidden="true"></span>
 		<div class="afn-mini-body">
 			<?php afn_category_badge( $id, $color ); ?>
+			<?php echo wp_kses_post( afn_job_closed_badge( $id ) ); ?>
 			<h3 class="afn-mini-title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
 			<span class="afn-mini-time"><?php echo esc_html( afn_time_ago( $id ) ); ?></span>
 		</div>
@@ -143,6 +145,10 @@ function afn_plain_card( $section, $cta = false ) {
 		<span class="afn-curve-end" aria-hidden="true"></span>
 		<div class="afn-plain-body">
 			<?php afn_category_badge( $id, $color ); ?>
+			<?php echo wp_kses_post( afn_job_closed_badge( $id ) ); ?>
+			<?php if ( afn_is_job_post( $id ) && 'closed' === afn_job_state( $id ) ) : ?>
+			<p class="afn-job-closed-message afn-job-closed-card"><?php echo esc_html( afn_job_closed_message() ); ?></p>
+			<?php endif; ?>
 			<h3 class="afn-plain-title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
 			<p class="afn-plain-excerpt"><?php echo esc_html( wp_trim_words( get_the_excerpt(), 18 ) ); ?></p>
 			<span class="afn-mini-time"><?php echo esc_html( afn_time_ago( $id ) ); ?>

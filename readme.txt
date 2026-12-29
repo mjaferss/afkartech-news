@@ -3,7 +3,7 @@ Contributors: afkaralawlama
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: news, magazine, rtl-language-support, custom-colors, translation-ready
@@ -26,6 +26,16 @@ Professional Arabic/English news magazine theme by Afkar Alawlama.
   Arabic and English professional self-hosted fonts, dark/light mode,
   and an Arabic/English interface language choice.
 
+* Jobs: for posts in the jobs category, an application link, closing date
+  and source link in the post editor. When the closing date passes or no
+  application link is set, the apply button is hidden, an editable
+  Arabic/English "This job is closed — better luck next time" message
+  (Customizer > Jobs) is shown instead, and a Closed badge appears on the
+  card. A scheduled check (WP-Cron, every 6/12/24 hours per job, on by
+  default) visits the source link you entered and marks the job closed
+  automatically if the page is gone (404/410 twice in a row or a redirect
+  to the homepage) or says the job is closed. Posts are never deleted.
+
 == Privacy ==
 
 The theme sets two first-party cookies only: the visitor language choice
@@ -34,12 +44,25 @@ hours) so Most Read counts each visitor once. View counts are stored as
 post meta on your own site. No data is sent to Afkar Alawlama or any
 third party. Video embeds load from YouTube/Vimeo or the platform of the
 URL the editor entered. Social icons can reuse profile URLs already saved
-in your site settings or a previous theme; nothing is transmitted.
+in your site settings or a previous theme; nothing is transmitted. If job
+source tracking is enabled (Customizer > Jobs), the theme requests only
+the job source links the editor entered, with a short timeout and
+private-address (SSRF) protection, to detect closed jobs.
 
 Bundled fonts (Almarai, Cairo, Tajawal, IBM Plex Sans Arabic, Inter) are
 self-hosted under the SIL Open Font License; see assets/fonts/LICENSES.txt.
 
 == Changelog ==
+
+= 1.3.2 =
+* Jobs: application link, closing date and source link fields for posts in
+  the jobs category; past closing date, missing link or a closed mark hides
+  the apply button and shows the editable Arabic/English closed message
+  (Customizer > Jobs) with a Closed badge on cards.
+* Scheduled job-source tracking (WP-Cron) marks a job closed automatically
+  when its source page disappears (404/410 twice in a row or a redirect to
+  the homepage) or says the job is closed, with SSRF protection and a short
+  timeout. Nothing is deleted; tracking can be turned off.
 
 = 1.3.1 =
 * Full audit: security, duplication, WordPress recommendations.

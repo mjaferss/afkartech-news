@@ -33,6 +33,12 @@ get_header();
 			if ( afn_is_pro() && '1' === (string) afn_opt( 'share_buttons', '1' ) ) {
 				afn_share_buttons(); }
 			?>
+			<?php
+			// صندوق الوظيفة لقسم الوظائف وحده: زر تقديم أو رسالة إغلاق.
+			if ( afn_is_job_post( get_the_ID() ) ) {
+				afn_job_box( get_the_ID() );
+			}
+			?>
 			<div class="afn-single-content"><?php the_content(); ?></div>
 			<?php
 			if ( afn_is_pro() ) {

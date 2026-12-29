@@ -415,3 +415,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .wp-caption-text,.gallery-caption{color:var(--afn-muted);font-size:.85rem;text-align:center;margin-top:6px}
 .is-style-afn-accent{border-inline-start:4px solid var(--afn-primary);padding-inline-start:16px;font-weight:600}
 .afn-sidebar{display:grid;gap:18px;margin-block:24px}
+
+/* الوظائف: بادج مغلقة على البطاقة وصندوق التقديم في المقال */
+.afn-job-badge-closed{display:inline-block;background:#b3261e;color:#fff;font-size:.75rem;font-weight:800;border-radius:8px;padding:2px 10px;line-height:1.6;vertical-align:middle}
+.afn-job-box{margin:20px 0;padding:18px 20px;border:1px solid var(--afn-border,#e5e0d5);border-radius:16px}
+.afn-job-deadline{margin:0 0 12px;font-weight:800}
+.afn-job-closed-message{margin:0;padding:12px 16px;border:1px dashed var(--afn-border,#e5e0d5);border-radius:12px;font-weight:700;line-height:1.8}
+.afn-job-closed-card{margin:8px 0 0;padding:6px 10px;font-size:.85rem}
