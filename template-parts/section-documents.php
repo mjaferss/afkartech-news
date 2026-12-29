@@ -1,7 +1,11 @@
 <?php
 /**
- * الوثائق تظهر داخل صف الكاريكاتير؛ هذا الملف يمنع التكرار عند إعادة الترتيب.
+ * الوثائق وحدها عند إخفاء الكاريكاتير (وإلا تظهر داخل صفه الثلاثي).
  *
  * @package AfkarTech_News
  */
-// لا شيء هنا عمدًا: القسم مرسوم داخل section-caricature.
+
+?>
+<section class="afn-trio afn-trio-single">
+	<?php get_template_part( 'template-parts/section', 'documents-inner' ); ?>
+</section>

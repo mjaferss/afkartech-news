@@ -3,7 +3,7 @@ Contributors: afkaralawlama
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: news, magazine, rtl-language-support, custom-colors, translation-ready
@@ -26,7 +26,51 @@ Professional Arabic/English news magazine theme by Afkar Alawlama.
   Arabic and English professional self-hosted fonts, dark/light mode,
   and an Arabic/English interface language choice.
 
+== Privacy ==
+
+The theme sets two first-party cookies only: the visitor language choice
+(afn_lang, one year) and a per-article view marker (afn_viewed_<id>, six
+hours) so Most Read counts each visitor once. View counts are stored as
+post meta on your own site. No data is sent to Afkar Alawlama or any
+third party. Video embeds load from YouTube/Vimeo or the platform of the
+URL the editor entered. Social icons can reuse profile URLs already saved
+in your site settings or a previous theme; nothing is transmitted.
+
+Bundled fonts (Almarai, Cairo, Tajawal, IBM Plex Sans Arabic, Inter) are
+self-hosted under the SIL Open Font License; see assets/fonts/LICENSES.txt.
+
 == Changelog ==
+
+= 1.3.1 =
+* Full audit: security, duplication, WordPress recommendations.
+* Skip link, visible focus, labelled search, localized aria labels, primary menu support.
+* Lazy images (hero eager with fetchpriority), cached social-link import, no admin email exposure.
+* Video oEmbed limited to known platforms; ad code requires unfiltered_html capability.
+* English mode no longer alters REST/feeds or cached term objects; no hardcoded site name.
+* Hiding Subscriptions/Most Read/Articles or Caricature no longer hides sibling sections.
+* Top authors via WP_User_Query instead of direct SQL; atomic view counter.
+* Customizer capability declared on every setting; missing English site/weather fields added.
+* Editor styles, custom background, responsive embeds, wide alignment support.
+
+
+= 1.3.1 =
+* Optional decorative view counts starting from an admin-set base (e.g. 1200) with a stable per-article random-looking offset, plus a hide-views switch.
+* Card hover animation choices in the Customizer: corner curve completing around the card with shadow, lift, image zoom, shine, or off. Most Read items animate on hover too.
+* Interviews and plain cards (e.g. Updated News) show the image filling the card with the title inside it; on hover they return to the classic layout. Turning animation off keeps the classic layout.
+* Article cards use a distinct accent colour from the hero card by default.
+* Publish time becomes the article creation date after 48 hours.
+* Author avatar shape (circle/square/rounded) with frame on/off, colour, thickness and corner radius in the Customizer.
+* Footer in the theme colour with a gradient like the cards; gradient style and strength in the Customizer.
+
+= 1.2.1 =
+* Most Read always shows 10 items per page with working in-place pagination, even with many posts.
+* Footer social icons can fall back to social URLs already saved in site settings; Customizer fields include clear examples.
+
+= 1.2.0 =
+* Most Read shows 10 topics per page with in-place pagination (no reload), subscriptions below it in the same column.
+* Articles in a two-column div aligned with the Most Read/subscriptions column, never taller than it.
+* Footer social icons appear by default (RSS feed icon until links are entered in the Customizer).
+
 = 1.1.1 =
 * Card corner arc thickness halved (13px to 6.5px desktop, 11px to 5.5px mobile).
 * Default article font changed to Almarai (Arabic body and headings); Inter remains the English default. Font choices remain in the Customizer.

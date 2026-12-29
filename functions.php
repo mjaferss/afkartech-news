@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AFN_VERSION', '1.1.1' );
+define( 'AFN_VERSION', '1.3.1' );
 define( 'AFN_DIR', get_template_directory() );
 define( 'AFN_URI', get_template_directory_uri() );
 
@@ -41,6 +41,26 @@ function afn_setup() {
 		)
 	);
 	add_theme_support( 'customize-selective-refresh-widgets' );
+	add_theme_support( 'custom-background', array( 'default-color' => 'f6f4ef' ) );
+	add_theme_support(
+		'custom-header',
+		array(
+			'width'       => 1600,
+			'height'      => 400,
+			'flex-height' => true,
+			'flex-width'  => true,
+			'header-text' => false,
+		)
+	);
+	add_theme_support( 'responsive-embeds' );
+	add_theme_support( 'wp-block-styles' );
+	add_theme_support( 'align-wide' );
+	add_theme_support( 'editor-styles' );
+	add_editor_style( 'assets/css/editor-style.css' );
+	global $content_width;
+	if ( ! isset( $content_width ) ) {
+		$content_width = 860;
+	}
 	add_image_size( 'afn-hero', 1200, 800, true );
 	add_image_size( 'afn-card', 720, 480, true );
 	add_image_size( 'afn-thumb', 300, 200, true );
@@ -75,6 +95,10 @@ add_action( 'widgets_init', 'afn_widgets' );
  * الخطوط والأنماط والسكربتات.
  */
 function afn_assets() {
+	// تهيئة الليلي/النهاري قبل الرسم لمنع الوميض، عبر سكربت مُدرج رسميًا.
+	wp_register_script( 'afn-theme-init', false, array(), AFN_VERSION, false );
+	wp_enqueue_script( 'afn-theme-init' );
+	wp_add_inline_script( 'afn-theme-init', "(function(){try{var t=localStorage.getItem('afn-theme');if(!t){var d=document.documentElement.getAttribute('data-theme-default');t=(d==='auto')?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):d;}document.documentElement.setAttribute('data-theme',t||'light');}catch(e){}})();" );
 	wp_enqueue_style( 'afn-fonts', AFN_URI . '/assets/fonts/fonts.css', array(), AFN_VERSION );
 	wp_enqueue_style( 'afn-main', AFN_URI . '/assets/css/main.css', array( 'afn-fonts' ), AFN_VERSION );
 	wp_add_inline_style( 'afn-main', afn_dynamic_css() );
@@ -91,12 +115,24 @@ add_action( 'wp_enqueue_scripts', 'afn_assets' );
  * @param string $output سمات وسم html.
  * @return string
  */
-function afn_language_attributes( $output ) {
+function afn_language_attributes( $output ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found -- ووردبريس يمرر القيمة ونبنيها من لغة الواجهة.
 	$lang = afn_lang();
 	$dir  = ( 'ar' === $lang ) ? 'rtl' : 'ltr';
 	return 'lang="' . esc_attr( $lang ) . '" dir="' . esc_attr( $dir ) . '"';
 }
 add_filter( 'language_attributes', 'afn_language_attributes' );
+
+/**
+ * صنف طريقة أنيميشن البطاقات على الجسم.
+ *
+ * @param array $classes الأصناف.
+ * @return array
+ */
+function afn_body_classes( $classes ) {
+	$classes[] = 'afn-anim-' . afn_card_animation();
+	return $classes;
+}
+add_filter( 'body_class', 'afn_body_classes' );
 
 /**
  * حفظ اختيار لغة الزائر.
@@ -142,9 +178,26 @@ function afn_count_views() {
 	if ( ! $id || isset( $_COOKIE[ 'afn_viewed_' . $id ] ) ) {
 		return; // قراءة واحدة لكل زائر كل 6 ساعات.
 	}
-	setcookie( 'afn_viewed_' . $id, '1', array( 'expires' => time() + 6 * HOUR_IN_SECONDS, 'path' => COOKIEPATH ? COOKIEPATH : '/', 'secure' => is_ssl(), 'httponly' => true, 'samesite' => 'Lax' ) );
-	$views = (int) get_post_meta( $id, '_afn_views', true );
-	update_post_meta( $id, '_afn_views', $views + 1 );
+	setcookie(
+		'afn_viewed_' . $id,
+		'1',
+		array(
+			'expires'  => time() + 6 * HOUR_IN_SECONDS,
+			'path'     => COOKIEPATH ? COOKIEPATH : '/',
+			'domain'   => COOKIE_DOMAIN,
+			'secure'   => is_ssl(),
+			'httponly' => true,
+			'samesite' => 'Lax',
+		)
+	);
+	global $wpdb;
+	// زيادة ذرّية تمنع ضياع عدّات متزامنة.
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- عدّاد مشاهدات.
+	$updated = $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->postmeta} SET meta_value = CAST(meta_value AS UNSIGNED) + 1 WHERE post_id = %d AND meta_key = '_afn_views'", $id ) );
+	if ( ! $updated ) {
+		add_post_meta( $id, '_afn_views', 1, true );
+	}
+	wp_cache_delete( $id, 'post_meta' );
 }
 add_action( 'wp', 'afn_count_views' );
 
@@ -198,6 +251,33 @@ add_action( 'save_post_post', 'afn_video_save' );
  * @return int
  */
 function afn_excerpt_length() {
-	return afn_is_pro() ? max( 8, min( 45, (int) afn_opt( 'excerpt_words', 24 ) ) ) : 28;
+	return afn_excerpt_words();
 }
 add_filter( 'excerpt_length', 'afn_excerpt_length' );
+
+/**
+ * نمط وأسلوب كتل للمحرر.
+ */
+function afn_block_assets() {
+	if ( function_exists( 'register_block_pattern' ) ) {
+		register_block_pattern(
+			'afkartech-news/lead-paragraph',
+			array(
+				'title'       => __( 'فقرة افتتاحية', 'afkartech-news' ),
+				'description' => __( 'فقرة كبيرة لبداية المقال.', 'afkartech-news' ),
+				'categories'  => array( 'text' ),
+				'content'     => '<!-- wp:paragraph {"fontSize":"large"} --><p class="has-large-font-size">' . esc_html__( 'اكتب مقدمة المقال هنا.', 'afkartech-news' ) . '</p><!-- /wp:paragraph -->',
+			)
+		);
+	}
+	if ( function_exists( 'register_block_style' ) ) {
+		register_block_style(
+			'core/quote',
+			array(
+				'name'  => 'afn-accent',
+				'label' => __( 'اقتباس بلون الثيم', 'afkartech-news' ),
+			)
+		);
+	}
+}
+add_action( 'init', 'afn_block_assets' );

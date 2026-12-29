@@ -17,6 +17,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return bool
  */
 function afn_is_en() {
+	if ( ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || is_feed() ) {
+		return false; // لا نغيّر بيانات REST أو الخلاصات.
+	}
 	return 'en' === afn_lang();
 }
 
@@ -149,51 +152,51 @@ function afn_en_term_name( $name, $term = null ) {
 		}
 	}
 	$known = array(
-		'أخبار'          => 'News',
-		'سياسة'          => 'Politics',
-		'اقتصاد'         => 'Economy',
-		'رياضة'          => 'Sports',
-		'ثقافة'          => 'Culture',
-		'فن'             => 'Arts',
-		'تقنية'          => 'Technology',
-		'صحة'            => 'Health',
-		'تعليم'          => 'Education',
-		'منح دراسية'     => 'Scholarships',
-		'سياحة'          => 'Tourism',
-		'وظائف'          => 'Jobs',
-		'حوارات'         => 'Interviews',
-		'كاريكاتير'      => 'Caricature',
-		'وثائق بريطانية' => 'British Documents',
-		'الجامعات العالمية' => 'World Universities',
-		'برامج'          => 'Programs',
-		'إشاعات'         => 'Rumours',
-		'طب بديل'        => 'Alternative Medicine',
-		'ووردبريس'       => 'WordPress',
-		'إنفوغرافيك'     => 'Infographics',
-		'المنح الدراسية'  => 'Scholarships',
+		'أخبار'              => 'News',
+		'سياسة'              => 'Politics',
+		'اقتصاد'             => 'Economy',
+		'رياضة'              => 'Sports',
+		'ثقافة'              => 'Culture',
+		'فن'                 => 'Arts',
+		'تقنية'              => 'Technology',
+		'صحة'                => 'Health',
+		'تعليم'              => 'Education',
+		'منح دراسية'         => 'Scholarships',
+		'سياحة'              => 'Tourism',
+		'وظائف'              => 'Jobs',
+		'حوارات'             => 'Interviews',
+		'كاريكاتير'          => 'Caricature',
+		'وثائق بريطانية'     => 'British Documents',
+		'الجامعات العالمية'  => 'World Universities',
+		'برامج'              => 'Programs',
+		'إشاعات'             => 'Rumours',
+		'طب بديل'            => 'Alternative Medicine',
+		'ووردبريس'           => 'WordPress',
+		'إنفوغرافيك'         => 'Infographics',
+		'المنح الدراسية'     => 'Scholarships',
 		'علوم وذكاء اصطناعي' => 'Science and AI',
-		'رأي'            => 'Opinion',
-		'مقالات وتحليلات' => 'Articles and Analysis',
+		'رأي'                => 'Opinion',
+		'مقالات وتحليلات'    => 'Articles and Analysis',
 		'كرة وعالمية ومحلية' => 'Football',
-		'صحة وتغذية وسفر' => 'Health, Food and Travel',
-		'منوعات'         => 'Variety',
-		'فيديو'          => 'Video',
-		'تكنولوجيا'      => 'Technology',
-		'ثقافة وفن'      => 'Culture and Arts',
-		'أدب وسينما ومسرح' => 'Literature, Cinema and Theatre',
-		'أسواق ومال وأعمال' => 'Markets and Business',
-		'عربي ودولي'     => 'Arab and World',
-		'قضايا وحقوق'    => 'Issues and Rights',
-		'معلومات تهمك'   => 'Useful Information',
-		'الطب البديل'    => 'Alternative Medicine',
-		'الشائعات'       => 'Rumours',
-		'الكتب'          => 'Books',
-		'دروس'           => 'Lessons',
-		'مجتمع'          => 'Society',
-		'طاقة'           => 'Energy',
-		'الخليج'         => 'Gulf',
-		'العالم'         => 'World',
-		'غير مصنف'       => 'Uncategorized',
+		'صحة وتغذية وسفر'    => 'Health, Food and Travel',
+		'منوعات'             => 'Variety',
+		'فيديو'              => 'Video',
+		'تكنولوجيا'          => 'Technology',
+		'ثقافة وفن'          => 'Culture and Arts',
+		'أدب وسينما ومسرح'   => 'Literature, Cinema and Theatre',
+		'أسواق ومال وأعمال'  => 'Markets and Business',
+		'عربي ودولي'         => 'Arab and World',
+		'قضايا وحقوق'        => 'Issues and Rights',
+		'معلومات تهمك'       => 'Useful Information',
+		'الطب البديل'        => 'Alternative Medicine',
+		'الشائعات'           => 'Rumours',
+		'الكتب'              => 'Books',
+		'دروس'               => 'Lessons',
+		'مجتمع'              => 'Society',
+		'طاقة'               => 'Energy',
+		'الخليج'             => 'Gulf',
+		'العالم'             => 'World',
+		'غير مصنف'           => 'Uncategorized',
 	);
 	if ( isset( $known[ $name ] ) ) {
 		return $known[ $name ];
@@ -214,6 +217,7 @@ add_filter( 'get_term', 'afn_en_term_object' );
  */
 function afn_en_term_object( $term ) {
 	if ( $term && isset( $term->name ) && afn_is_en() && ! is_admin() ) {
+		$term       = clone $term; // لا نعدّل كائن الكاش الأصلي.
 		$term->name = afn_en_term_name( $term->name, $term );
 		if ( ! empty( $term->description ) && preg_match( '/[\x{0600}-\x{06FF}]/u', $term->description ) ) {
 			$en_desc           = trim( (string) get_term_meta( $term->term_id, '_afn_description_en', true ) );
@@ -258,27 +262,15 @@ function afn_en_bloginfo( $value, $show ) {
 	}
 	if ( 'name' === $show ) {
 		$en = trim( (string) afn_opt( 'site_name_en', '' ) );
-		return '' !== $en ? $en : ( preg_match( '/[\x{0600}-\x{06FF}]/u', $value ) ? 'SudaLearn' : $value );
+		return '' !== $en ? $en : ( preg_match( '/[\x{0600}-\x{06FF}]/u', $value ) ? ucwords( str_replace( array( '-', '_' ), ' ', (string) wp_parse_url( home_url( '/' ), PHP_URL_HOST ) ) ) : $value );
 	}
 	if ( 'description' === $show && preg_match( '/[\x{0600}-\x{06FF}]/u', $value ) ) {
 		$en = trim( (string) afn_opt( 'site_desc_en', '' ) );
-		return '' !== $en ? $en : 'News, scholarships and world universities';
+		return '' !== $en ? $en : '';
 	}
 	return $value;
 }
 add_filter( 'bloginfo', 'afn_en_bloginfo', 10, 2 );
-add_filter(
-	'option_blogname',
-	static function ( $value ) {
-		return afn_en_bloginfo( $value, 'name' );
-	}
-);
-add_filter(
-	'option_blogdescription',
-	static function ( $value ) {
-		return afn_en_bloginfo( $value, 'description' );
-	}
-);
 
 /**
  * صندوق النسخة الإنجليزية في محرر المقال.

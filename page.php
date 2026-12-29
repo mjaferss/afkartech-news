@@ -27,4 +27,9 @@ get_header();
 	?>
 </div>
 <?php
+if ( is_active_sidebar( 'sidebar-1' ) ) {
+	echo '<div class="afn-wrap"><aside class="afn-sidebar">';
+	dynamic_sidebar( 'sidebar-1' );
+	echo '</aside></div>';
+}
 get_footer();

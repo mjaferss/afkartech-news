@@ -21,15 +21,23 @@ get_header();
 				<span><?php echo esc_html( afn_t( 'by' ) ); ?> <?php the_author_posts_link(); ?></span>
 				<span class="afn-meta-dot"></span>
 				<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date() ); ?></time>
+				<?php if ( afn_views_visible() ) : ?>
 				<span class="afn-meta-dot"></span>
-				<span><?php echo esc_html( number_format_i18n( (int) get_post_meta( get_the_ID(), '_afn_views', true ) ) ); ?> <?php echo esc_html( afn_t( 'views' ) ); ?></span>
+				<span><?php echo esc_html( number_format_i18n( afn_display_views( get_the_ID() ) ) ); ?> <?php echo esc_html( afn_t( 'views' ) ); ?></span>
+				<?php endif; ?>
 			</div>
 			<?php if ( ! afn_video_embed( get_the_ID() ) && has_post_thumbnail() ) : ?>
 				<figure class="afn-single-media"><?php the_post_thumbnail( 'afn-hero' ); ?></figure>
 			<?php endif; ?>
-			<?php if ( afn_is_pro() && '1' === (string) afn_opt( 'share_buttons', '1' ) ) { afn_share_buttons(); } ?>
+			<?php
+			if ( afn_is_pro() && '1' === (string) afn_opt( 'share_buttons', '1' ) ) {
+				afn_share_buttons(); }
+			?>
 			<div class="afn-single-content"><?php the_content(); ?></div>
-			<?php if ( afn_is_pro() ) { afn_ad_slot( 'article' ); } ?>
+			<?php
+			if ( afn_is_pro() ) {
+				afn_ad_slot( 'article' ); }
+			?>
 			<?php
 			wp_link_pages();
 			the_tags( '<div class="afn-tags">', '', '</div>' );
@@ -73,4 +81,9 @@ get_header();
 	?>
 </div>
 <?php
+if ( is_active_sidebar( 'sidebar-1' ) ) {
+	echo '<div class="afn-wrap"><aside class="afn-sidebar">';
+	dynamic_sidebar( 'sidebar-1' );
+	echo '</aside></div>';
+}
 get_footer();

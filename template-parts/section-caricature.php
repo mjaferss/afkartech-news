@@ -5,7 +5,7 @@
  * @package AfkarTech_News
  */
 
-$afn_q = afn_section_query( 'caricature', array( 'posts_per_page' => 1 ) );
+$afn_q        = afn_section_query( 'caricature', array( 'posts_per_page' => 1 ) );
 $afn_comments = get_comments(
 	array(
 		'number' => 20,

@@ -5,10 +5,14 @@
  * @package AfkarTech_News
  */
 
-global $wpdb;
-// phpcs:ignore WordPress.DB.DirectDatabaseQuery
-$afn_author_ids = $wpdb->get_col(
-	"SELECT post_author FROM {$wpdb->posts} WHERE post_type='post' AND post_status='publish' AND post_author>0 GROUP BY post_author ORDER BY COUNT(*) DESC LIMIT 3"
+$afn_author_ids = get_users(
+	array(
+		'has_published_posts' => array( 'post' ),
+		'orderby'             => 'post_count',
+		'order'               => 'DESC',
+		'number'              => 3,
+		'fields'              => 'ID',
+	)
 );
 if ( ! $afn_author_ids ) {
 	return;

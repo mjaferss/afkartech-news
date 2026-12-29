@@ -1,0 +1,530 @@
+# AfkarTech News translation template.
+msgid ""
+msgstr ""
+"Project-Id-Version: AfkarTech News 1.3.1\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"X-Domain: afkartech-news\n"
+
+#: inc/pro.php
+msgid "Pro: التخطيط والمرونة"
+msgstr ""
+
+#: inc/pro.php
+msgid "Pro: شكل أيقونات السوشل ومكانها"
+msgstr ""
+
+#: inc/pro.php
+msgid "Pro: صفحة المقال والقراءة"
+msgstr ""
+
+#: inc/pro.php
+msgid "Pro: مساحات الإعلانات والنصوص"
+msgstr ""
+
+#: inc/pro.php
+msgid "أحادي هادئ"
+msgstr ""
+
+#: inc/customizer.php
+msgid "أرقام مشاهدات تجميلية تبدأ من رقم تحدده"
+msgstr ""
+
+#: inc/pro.php
+msgid "أزرار مشاركة المقال"
+msgstr ""
+
+#: inc/pro.php
+msgid "ألوان الأيقونات"
+msgstr ""
+
+#: inc/customizer.php
+msgid "أنيميشن ظهور البطاقات"
+msgstr ""
+
+#: inc/pro.php
+msgid "أيقونة فقط بلا خلفية"
+msgstr ""
+
+#: inc/pro.php
+msgid "إخفاء الشريط الجانبي على الجوال"
+msgstr ""
+
+#: inc/customizer.php
+msgid "إطار صورة الكتّاب"
+msgstr ""
+
+#: inc/customizer.php
+msgid "إظهار أعداد المشاهدات"
+msgstr ""
+
+#: inc/pro.php
+msgid "إظهار اسم المنصة بجانب الأيقونة"
+msgstr ""
+
+#: inc/customizer.php
+msgid "إظهار القسم"
+msgstr ""
+
+#: inc/pro.php
+msgid "إظهار الكاتب في البطاقات"
+msgstr ""
+
+#: inc/pro.php
+msgid "إظهار عدد المشاهدات"
+msgstr ""
+
+#: inc/customizer.php
+msgid "إعدادات المجلة الإخبارية"
+msgstr ""
+
+#: inc/pro.php
+msgid "إعلان أسفل الترويسة"
+msgstr ""
+
+#: inc/pro.php
+msgid "إعلان أعلى التذييل"
+msgstr ""
+
+#: inc/pro.php
+msgid "إعلان داخل المقال"
+msgstr ""
+
+#: inc/pro.php
+msgid "إعلان في الصفحة الرئيسية"
+msgstr ""
+
+#: inc/customizer.php
+msgid "إيقاف الأنيميشن (الوضع الحالي الثابت)"
+msgstr ""
+
+#: inc/customizer.php
+msgid "اترك الحقل فارغًا لاستخدام رابط المنصة المحفوظ أصلًا في إعدادات موقعك أو ثيمك السابق إن وُجد، أو ضع رابط حسابك هنا لتظهر أيقونته في الفوتر. الافتراضي: الفوتر ظاهر والشريط الجانبي مخفي."
+msgstr ""
+
+#: inc/pro.php
+msgid "ارتفاع سطر النص (×10)"
+msgstr ""
+
+#: inc/customizer.php
+msgid "استخدام رابط خلاصة الموقع تلقائيًا إن كان حقل RSS فارغًا"
+msgstr ""
+
+#: inc/customizer.php
+msgid "اسم الموقع بالإنجليزية"
+msgstr ""
+
+#: inc/customizer.php
+msgid "الأيقونات في الشريط العلوي"
+msgstr ""
+
+#: inc/customizer.php
+msgid "الأيقونات في الفوتر"
+msgstr ""
+
+#: inc/customizer.php
+msgid "الأيقونات في شريط جانبي بجانب الشاشة"
+msgstr ""
+
+#: inc/customizer.php
+msgid "البطاقات والأنيميشن والمشاهدات والتدرج"
+msgstr ""
+
+#: inc/customizer.php
+msgid "الترويسة والعدد"
+msgstr ""
+
+#: inc/customizer.php
+msgid "السوشل ميديا: الروابط والمكان"
+msgstr ""
+
+#: functions.php
+msgid "الشريط الجانبي"
+msgstr ""
+
+#: inc/pro.php
+msgid "الشريط العلوي (التاريخ واللغة)"
+msgstr ""
+
+#: inc/pro.php
+msgid "الصق كود الإعلان من شبكتك الإعلانية؛ يُنقّى قبل العرض."
+msgstr ""
+
+#: inc/customizer.php
+msgid "العنوان بالإنجليزية"
+msgstr ""
+
+#: inc/customizer.php
+msgid "العنوان بالعربية"
+msgstr ""
+
+#: functions.php
+msgid "القائمة الرئيسية"
+msgstr ""
+
+#: inc/customizer.php
+msgid "الكيرف يكمل حول البطاقة مع ظل"
+msgstr ""
+
+#: inc/customizer.php
+msgid "اللون الأساسي للثيم"
+msgstr ""
+
+#: inc/customizer.php
+msgid "الوضع الافتراضي"
+msgstr ""
+
+#: inc/pro.php
+msgid "بداية الصفحة (يمين عربي / يسار إنجليزي)"
+msgstr ""
+
+#: inc/customizer.php
+msgid "بدون إطار"
+msgstr ""
+
+#: inc/customizer.php
+msgid "بلا تدرج (لون ثابت)"
+msgstr ""
+
+#: inc/customizer.php
+msgid "تبدأ المشاهدات التجميلية من"
+msgstr ""
+
+#: inc/pro.php
+msgid "تخطيط الخبر الرئيسي"
+msgstr ""
+
+#: inc/customizer.php
+msgid "تدرج الفوتر والبطاقات بلون الثيم"
+msgstr ""
+
+#: inc/customizer.php
+msgid "تدرج دائري مضيء"
+msgstr ""
+
+#: inc/customizer.php
+msgid "تدرج عمودي"
+msgstr ""
+
+#: inc/customizer.php
+msgid "تدرج مائل"
+msgstr ""
+
+#: inc/customizer.php
+msgid "تدوير زوايا البطاقات (بكسل)"
+msgstr ""
+
+#: inc/customizer.php
+msgid "تدوير زوايا صورة الكتّاب (بكسل، للشكل المدور)"
+msgstr ""
+
+#: inc/customizer.php
+msgid "ترتيب القسم"
+msgstr ""
+
+#: inc/customizer.php
+msgid "تصنيف القسم"
+msgstr ""
+
+#: inc/customizer.php
+msgid "تكبير الصورة داخل البطاقة"
+msgstr ""
+
+#: inc/pro.php
+msgid "جانبي ومصغران + رئيسي كبير"
+msgstr ""
+
+#: inc/pro.php
+msgid "جهة الشريط الجانبي"
+msgstr ""
+
+#: inc/pro.php
+msgid "حجم الأيقونة (بكسل)"
+msgstr ""
+
+#: inc/customizer.php
+msgid "حجم خط النص / Body font size (px)"
+msgstr ""
+
+#: inc/customizer.php
+msgid "حسب جهاز الزائر"
+msgstr ""
+
+#: inc/customizer.php
+msgid "حسب لغة الموقع"
+msgstr ""
+
+#: inc/customizer.php
+msgid "خط العناوين الإنجليزي / English heading font"
+msgstr ""
+
+#: inc/customizer.php
+msgid "خط العناوين العربي / Arabic heading font"
+msgstr ""
+
+#: inc/customizer.php
+msgid "خط النص الإنجليزي / English body font"
+msgstr ""
+
+#: inc/customizer.php
+msgid "خط النص العربي / Arabic body font"
+msgstr ""
+
+#: inc/pro.php
+msgid "دائرة"
+msgstr ""
+
+#: inc/customizer.php
+msgid "دائرية"
+msgstr ""
+
+#: inc/pro.php
+msgid "رئيسي كبير + جانبي ومصغران"
+msgstr ""
+
+#: inc/customizer.php
+msgid "رابط إرسال نموذج الاشتراك"
+msgstr ""
+
+#: inc/customizer.php
+msgid "رابط العدد"
+msgstr ""
+
+#: functions.php
+msgid "رابط يوتيوب أو أي منصة فيديو — يُعرض داخل الموقع"
+msgstr ""
+
+#: inc/customizer.php
+msgid "رفع البطاقة وظل عميق"
+msgstr ""
+
+#: inc/pro.php
+msgid "روابط المقال السابق والتالي"
+msgstr ""
+
+#: inc/pro.php
+msgid "زر العودة للأعلى"
+msgstr ""
+
+#: inc/pro.php
+msgid "سرعة شريط الأخبار (ثوانٍ للدورة)"
+msgstr ""
+
+#: inc/customizer.php
+msgid "سمك إطار صورة الكتّاب (بكسل)"
+msgstr ""
+
+#: inc/pro.php
+msgid "شريط تقدم القراءة أعلى المقال"
+msgstr ""
+
+#: inc/pro.php
+msgid "شكل الأيقونة"
+msgstr ""
+
+#: inc/customizer.php
+msgid "شكل صورة الكتّاب"
+msgstr ""
+
+#: inc/pro.php
+msgid "صندوق الكاتب أسفل المقال"
+msgstr ""
+
+#: inc/customizer.php
+msgid "طريقة أنيميشن البطاقات عند المرور"
+msgstr ""
+
+#: inc/customizer.php
+msgid "طريقة أنيميشن البطاقات عند المرور، أعداد المشاهدات، وتدرج الفوتر والبطاقات بلون الثيم."
+msgstr ""
+
+#: inc/customizer.php inc/pro.php
+msgid "ظاهر"
+msgstr ""
+
+#: inc/customizer.php inc/pro.php
+msgid "ظاهرة"
+msgstr ""
+
+#: inc/customizer.php
+msgid "عام: اللغة والألوان والخطوط"
+msgstr ""
+
+#: inc/pro.php
+msgid "عدد الأقسام في الناف بار قبل «المزيد»"
+msgstr ""
+
+#: inc/customizer.php
+msgid "عدد المقالات"
+msgstr ""
+
+#: inc/pro.php
+msgid "عدد المقالات ذات الصلة"
+msgstr ""
+
+#: inc/pro.php
+msgid "عرض المحتوى الأقصى (بكسل)"
+msgstr ""
+
+#: inc/pro.php
+msgid "فتح روابط السوشل في تبويب جديد"
+msgstr ""
+
+#: functions.php
+msgid "فيديو المقال"
+msgstr ""
+
+#: functions.php
+msgid "قائمة التذييل"
+msgstr ""
+
+#: functions.php
+msgid "قائمة الشريط العلوي"
+msgstr ""
+
+#: inc/customizer.php
+msgid "قوة التدرج"
+msgstr ""
+
+#: inc/customizer.php
+msgid "كل التصنيفات"
+msgstr ""
+
+#: inc/pro.php
+msgid "كلمات المقتطف في البطاقات"
+msgstr ""
+
+#: inc/customizer.php inc/pro.php
+msgid "لا"
+msgstr ""
+
+#: inc/customizer.php
+msgid "لغة الواجهة"
+msgstr ""
+
+#: inc/customizer.php
+msgid "لمعة ضوئية تمر على البطاقة"
+msgstr ""
+
+#: inc/customizer.php
+msgid "لون إطار صورة الكتّاب (اتركه فارغًا للون القسم)"
+msgstr ""
+
+#: inc/pro.php
+msgid "لون الثيم الأساسي"
+msgstr ""
+
+#: inc/customizer.php
+msgid "لون تمييز القسم (اتركه فارغًا للأساسي)"
+msgstr ""
+
+#: inc/pro.php
+msgid "لون كل منصة"
+msgstr ""
+
+#: inc/customizer.php
+msgid "ليلي"
+msgstr ""
+
+#: inc/customizer.php
+msgid "مثال: %s — اتركه فارغًا للرابط المحفوظ في إعدادات الموقع إن وُجد."
+msgstr ""
+
+#: inc/customizer.php inc/pro.php
+msgid "مخفي"
+msgstr ""
+
+#: inc/customizer.php inc/pro.php
+msgid "مخفية"
+msgstr ""
+
+#: inc/customizer.php
+msgid "مدى الزيادة العشوائية فوق الرقم لكل مقال"
+msgstr ""
+
+#: inc/pro.php
+msgid "مربع"
+msgstr ""
+
+#: inc/pro.php
+msgid "مربع مدور"
+msgstr ""
+
+#: inc/customizer.php
+msgid "مربعة"
+msgstr ""
+
+#: inc/customizer.php
+msgid "مربعة مدورة الزوايا"
+msgstr ""
+
+#: inc/customizer.php
+msgid "معطلة (الأرقام الحقيقية فقط)"
+msgstr ""
+
+#: inc/customizer.php inc/pro.php
+msgid "معطّل"
+msgstr ""
+
+#: inc/customizer.php
+msgid "مفعلة"
+msgstr ""
+
+#: inc/customizer.php inc/pro.php
+msgid "مفعّل"
+msgstr ""
+
+#: inc/pro.php
+msgid "ناف بار ثابت عند التمرير"
+msgstr ""
+
+#: inc/customizer.php
+msgid "نص الاشتراكات (إنجليزي)"
+msgstr ""
+
+#: inc/customizer.php
+msgid "نص الاشتراكات (عربي)"
+msgstr ""
+
+#: inc/pro.php
+msgid "نص الحقوق (إنجليزي)"
+msgstr ""
+
+#: inc/pro.php
+msgid "نص الحقوق (عربي، فارغ = الافتراضي)"
+msgstr ""
+
+#: inc/customizer.php
+msgid "نص الطقس في الشريط العلوي (إنجليزي)"
+msgstr ""
+
+#: inc/customizer.php
+msgid "نص الطقس في الشريط العلوي (عربي)"
+msgstr ""
+
+#: inc/customizer.php
+msgid "نص صندوق العدد (إنجليزي، فارغ = مخفي)"
+msgstr ""
+
+#: inc/customizer.php
+msgid "نص صندوق العدد (عربي، فارغ = مخفي)"
+msgstr ""
+
+#: inc/pro.php
+msgid "نصفان متساويان"
+msgstr ""
+
+#: inc/customizer.php inc/pro.php
+msgid "نعم"
+msgstr ""
+
+#: inc/customizer.php
+msgid "نهاري"
+msgstr ""
+
+#: inc/pro.php
+msgid "نهاية الصفحة"
+msgstr ""
+
+#: inc/customizer.php
+msgid "وصف الموقع بالإنجليزية"
+msgstr ""
